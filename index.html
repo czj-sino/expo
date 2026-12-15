@@ -18,7 +18,7 @@
     }
 
     .radial-word:hover {
-      color: #f95616 !important;
+      color: #f97316 !important;
     }
 
     .title-char {
@@ -29,7 +29,7 @@
     }
 
     .title-char:hover {
-      color: #f95616;
+      color: #f97316;
       transform: translateY(-3px) scale(1.22);
     }
 
@@ -95,10 +95,10 @@
 
           <!-- 黑底白字：导航 + 箭头（新窗口打开） -->
           <a
-            href="https://amap.com/ssr/place/B0J0UM08BE?id=B0J0UM08BE&name=%E7%BA%A2%E6%B3%A2%E6%B5%AA%E7%A7%91%E5%88%9B%E5%9B%AD&source=sug"
+            href="https://amap.com/ssr/search?city=321000&geoobj=119.245050%7C32.273497%7C119.706819%7C32.521348&zoom=12&query_type=TQUERY&query=%E4%B8%8A%E6%B5%B7%E7%BA%A2%E6%B3%A2%E6%B5%AA%E7%A7%91%E5%88%9B%E5%9B%AD83%E5%8F%B7&source=search"
             target="_blank"
             rel="noopener noreferrer"
-            class="group relative mt-1 inline-flex h-8 items-center justify-center gap-2 rounded-full border border-solid border-transparent bg-neutral-950 px-4 text-sm font-semibold whitespace-nowrap text-white shadow-none transition hover:bg-neutral-800 active:scale-98"
+            class="group relative mt-1 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-solid border-transparent bg-neutral-950 px-4 text-sm font-semibold whitespace-nowrap text-white shadow-none transition hover:bg-neutral-800 active:scale-98"
           >
             <span class="flex min-w-0 self-center leading-none text-inherit select-none">
               <span class="min-w-0 transition-opacity">导航</span>
@@ -145,7 +145,7 @@
       </div>
     </section>
 
-    <!-- 新增：作品集案例区块（底图使用参考图同色 #f5f5f7） -->
+    <!-- 作品集案例区块（底图同色 #f5f5f7） -->
     <section
       id="portfolio-section"
       aria-labelledby="portfolio-heading"
@@ -160,51 +160,24 @@
           作品集
         </h2>
 
-        <!-- 品牌切换按钮组：靠左对齐 -->
+        <!-- 品牌切换按钮组：靠左对齐（由脚本根据配置动态生成） -->
         <div
+          id="portfolio-tabs"
           role="tablist"
           aria-label="合作品牌案例切换"
-          class="mt-6 flex flex-wrap items-center justify-start gap-3"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected="true"
-            data-brand="茯灵记"
-            class="portfolio-btn cursor-pointer rounded-full bg-neutral-950 px-5 py-2 text-sm font-semibold text-white transition hover:bg-neutral-800 active:scale-98"
-          >
-            茯灵记
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            data-brand="一鸣食品"
-            class="portfolio-btn cursor-pointer rounded-full bg-white px-5 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-200/80 active:scale-98"
-          >
-            一鸣食品
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            data-brand="冰雪丽人"
-            class="portfolio-btn cursor-pointer rounded-full bg-white px-5 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-200/80 active:scale-98"
-          >
-            冰雪丽人
-          </button>
-        </div>
+          class="mt-6 flex flex-wrap items-center justify-start gap-2.5"
+        ></div>
 
-        <!-- 450px 高度展示区：每家 3 张空白图片框左右排列 -->
+        <!-- 450px 高度展示区：图片左右排列 -->
         <div class="relative mt-8 h-[450px] w-full">
           <div
             id="portfolio-track"
             class="no-scrollbar flex h-full w-full snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth"
           >
-            <!-- 3 张空白图片框由脚本渲染 -->
+            <!-- 图片卡片由脚本根据选中品牌渲染 -->
           </div>
 
-          <!-- 右下角左右滑动图标（参照图上圆形方向按钮样式） -->
+          <!-- 右下角左右滑动图标 -->
           <div
             aria-label="左右滑动切换图片"
             class="absolute right-3 bottom-4 z-10 flex items-center gap-2.5"
@@ -424,33 +397,75 @@
       window.addEventListener('resize', updateLayout);
       requestAnimationFrame(animate);
 
-      // 3. 作品集案例切换（高度 900px，每家 3 张空白图片框左右排列 + 右下角左右滑动图标）
-      const buttons = document.querySelectorAll('.portfolio-btn');
+      // 3. 作品集案例数据与切换（高度 450px，左右排列）
+      const BRAND_GALLERY = [
+        { name: '阿石创', images: ['images/阿石创1.jpg', 'images/阿石创2.webp'] },
+        { name: '博顿光电', images: ['images/博顿光电1.jpg', 'images/博顿光电2.png'] },
+        { name: '菲诺', images: ['images/菲诺1.jpg', 'images/菲诺2.jpg'] },
+        { name: '福瑞达', images: ['images/福瑞达1.jpg', 'images/福瑞达2.jpg'] },
+        { name: '虎牌', images: ['images/虎牌1.jpg', 'images/虎牌2.jpg'] },
+        { name: '崋科博雅', images: ['images/崋科博雅 1.jpg', 'images/崋科博雅2.jpg'] },
+        { name: '杰希尼', images: ['images/杰希尼1.jpg', 'images/杰希尼2.jpg'] },
+        { name: '京汇', images: ['images/京汇1.jpg', 'images/京汇2.png'] },
+        { name: '朴大叔', images: ['images/朴大叔1.jpg', 'images/朴大叔2.jpg', 'images/朴大叔3.jpg'] },
+        { name: '旗滨', images: ['images/旗滨1.png', 'images/旗滨2.png'] },
+        { name: '氢通能源', images: ['images/氢通能源 (1).jpg', 'images/氢通能源 (2).jpg'] },
+        { name: '申江集团', images: ['images/申江集团1.png', 'images/申江集团2.jpg'] },
+        { name: '圣纳西斯', images: ['images/圣纳西斯1.png', 'images/圣纳西斯2.jpg'] },
+        { name: '视辉', images: ['images/视辉1.png', 'images/视辉2.jpg'] },
+        { name: 'area', images: ['images/area1.jpg', 'images/area2.jpg'] }
+      ];
+
+      const tabsContainer = document.getElementById('portfolio-tabs');
       const portfolioTrack = document.getElementById('portfolio-track');
       const prevBtn = document.getElementById('slide-prev-btn');
       const nextBtn = document.getElementById('slide-next-btn');
 
+      // 动态生成所有品牌切换按钮
+      BRAND_GALLERY.forEach((brand, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+        btn.dataset.brand = brand.name;
+        btn.textContent = brand.name;
+        btn.className =
+          'portfolio-btn cursor-pointer rounded-full bg-white px-5 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-200/80 active:scale-98';
+        btn.addEventListener('click', () => setActiveBrand(brand.name));
+        tabsContainer.appendChild(btn);
+      });
+
       function renderBrandSlots(brandName) {
+        const brandObj = BRAND_GALLERY.find((item) => item.name === brandName);
+        const images = brandObj ? brandObj.images : [];
+
         portfolioTrack.scrollTo({ left: 0, behavior: 'auto' });
         portfolioTrack.innerHTML = '';
         portfolioTrack.classList.remove('portfolio-panel-enter');
         void portfolioTrack.offsetWidth;
         portfolioTrack.classList.add('portfolio-panel-enter');
 
-        for (let i = 1; i <= 3; i++) {
-          const box = document.createElement('div');
-          box.setAttribute('data-brand', brandName);
-          box.setAttribute('data-slot', String(i));
-          box.setAttribute('aria-label', `${brandName} 案例图 ${i} 空白框`);
-          // 左右排列，每张宽度适中并在窄屏或滑动时支持横向滚动
-          box.className =
-            'h-full w-[82vw] sm:w-[46vw] lg:w-[calc((100%-2.5rem)/3)] shrink-0 snap-start rounded-3xl bg-white';
-          portfolioTrack.appendChild(box);
-        }
+        images.forEach((src, index) => {
+          const card = document.createElement('div');
+          card.setAttribute('data-brand', brandName);
+          card.setAttribute('data-slot', String(index + 1));
+          card.className =
+            'h-full w-[85vw] sm:w-[68vw] md:w-[calc((100%-1.25rem)/2)] shrink-0 snap-start overflow-hidden rounded-3xl bg-white';
+
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = `${brandName} 案例图 ${index + 1}`;
+          img.loading = 'lazy';
+          img.className = 'h-full w-full object-cover transition duration-500 hover:scale-[1.02]';
+
+          card.appendChild(img);
+          portfolioTrack.appendChild(card);
+        });
       }
 
       function setActiveBrand(brandName) {
-        buttons.forEach((btn) => {
+        const allButtons = tabsContainer.querySelectorAll('.portfolio-btn');
+        allButtons.forEach((btn) => {
           const isSelected = btn.dataset.brand === brandName;
           btn.setAttribute('aria-selected', String(isSelected));
           if (isSelected) {
@@ -478,14 +493,8 @@
         portfolioTrack.scrollBy({ left: getSlideStep(), behavior: 'smooth' });
       });
 
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          setActiveBrand(btn.dataset.brand);
-        });
-      });
-
-      // 默认展示第一家：茯灵记
-      setActiveBrand('茯灵记');
+      // 默认展示第一家：阿石创
+      setActiveBrand(BRAND_GALLERY[0].name);
     })();
   </script>
 </body>
